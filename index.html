@@ -105,6 +105,9 @@ footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-s
 <h2>Send me your request</h2>
 <p class="sub">Your name and number are all I have to have. The rest helps me move faster.</p>
 <ul class="picked" id="picked" hidden></ul>
+<div class="note" id="sent" role="status" tabindex="-1" hidden><strong>Got it, thank you!</strong>
+<p class="sub">Your request is on its way to me and I'll reach out to you.</p>
+<button type="button" id="again" style="margin-top:10px;width:100%">Send another request</button></div>
 <form id="f" novalidate>
 <label>What do you need?<textarea name="notes" placeholder="Leaking by the mast, need it looked at"></textarea></label>
 <p class="q" id="q3">When do you want it?</p><div class="chips" id="when" role="group" aria-labelledby="q3"></div>
@@ -136,7 +139,7 @@ footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-s
 <script>
 // Set to a form service address to have requests emailed automatically.
 // While empty, the customer's own email app sends the request.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xeakdnqa";
 const MAIL = "JRamos@madlandtoyota.com";
 // To add an item: {id, n: name, d: description, price: 49.99 (optional), tag (optional)}
 const CATALOG = [
@@ -179,7 +182,7 @@ function recs(){
 function sync(){
  $("copy").hidden=true;
  document.querySelectorAll("button[data-id]").forEach(b=>{const on=!!cart[b.dataset.id];b.textContent=on?"Added":"Add";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Added: ":"Add ")+all[b.dataset.id].n)});
- const ids=Object.keys(cart);$("picked").hidden=!ids.length;
+ const ids=Object.keys(cart);$("picked").hidden=!ids.length;if(ids.length&&$("f").hidden)reopen();
  $("picked").replaceChildren(...ids.map(id=>{const n=all[id].n,
   m=el("button",{type:"button",textContent:"\u2212",onclick(){--cart[id]||delete cart[id];sync()}}),p=el("button",{type:"button",textContent:"+",onclick(){cart[id]++;sync()}});
   m.setAttribute("aria-label","One less "+n);p.setAttribute("aria-label","One more "+n);
@@ -211,10 +214,16 @@ function sendEmail(){if(!check())return;
  $("copyT").value=message();$("copy").hidden=false;$("copyB").textContent="Copy my request";
  el("a",{href:url}).click()}
 const byMail=()=>el("button",{type:"button",className:"dark",textContent:"Email my request",onclick:sendEmail});
+// A mistyped email would make the form service reject the whole request, so only a good one is sent as the reply address. The message always carries what they typed.
+const payload=()=>{const f=$("f"),e=f.elements.email.value.trim(),p={subject:"Customer request: "+(f.company.value||f.elements.name.value),message:message()};if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))p.email=e;return p};
+// After sending, clear what was asked for but keep their name and number for next time.
+function sent(){const f=$("f");Object.keys(cart).forEach(k=>delete cart[k]);f.notes.value=f.date.value="";$("when").querySelector("[aria-pressed=true]")?.click();sync();
+ f.hidden=true;$("sent").hidden=false;$("sent").focus({preventScroll:true});$("request").scrollIntoView()}
+const reopen=()=>{$("sent").hidden=true;$("f").hidden=false};$("again").onclick=reopen;
 if(FORM_ENDPOINT){const b=el("button",{type:"button",className:"dark",textContent:"Send my request",async onclick(){
  if(!check())return;b.disabled=true;b.textContent="Sending";
- try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({subject:"Customer request",email:$("f").email.value,message:message()})});if(!r.ok)throw 0;
-  $("f").replaceChildren(el("p",{className:"note",textContent:"Got it, thank you! Your request is on its way to me and I'll reach out to you."}))}
+ try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload())});if(!r.ok)throw 0;
+  b.disabled=false;b.textContent="Send my request";sent()}
  catch{b.disabled=false;b.textContent="Try again";$("err").textContent="That didn't go through. Try again, or email it instead.";$("err").hidden=false;if($("send").children.length<2)$("send").append(byMail())}}});$("send").append(b)}
 else $("send").append(byMail(),el("p",{className:"sub",textContent:"Your email opens with everything filled in. Just hit send."}));
 CATALOG.forEach((c,n)=>{
