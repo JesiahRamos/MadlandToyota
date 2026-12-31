@@ -65,6 +65,38 @@ header :focus-visible,#top :focus-visible,#bar :focus-visible{outline-color:#fff
 @keyframes pop{40%{transform:scale(1.09)}}
 .q{font-weight:700;margin-top:22px}
 
+/* Forklift lineup: pick a type, see the trucks, answer what you know */
+#lifts{background:#fff}
+#types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#types button{flex-direction:column;justify-content:flex-start;padding:12px 10px 14px;font-size:16px;line-height:1.25;border:1.5px solid var(--line);background:#fff;gap:10px}
+#types img{width:100%;height:104px;object-fit:contain}
+#types .wide{grid-column:1/-1;flex-direction:row;justify-content:center;background:var(--navy);border-color:var(--navy);color:#fff;min-height:58px;padding:12px 16px}
+@media(max-width:599px){#types button:nth-child(9){grid-column:1/-1}}
+@media(min-width:600px){#types{grid-template-columns:repeat(3,1fr)}}
+.back{margin-top:18px;min-height:46px;font-size:16px;padding:8px 14px 8px 10px;display:inline-flex}
+#lineup h3.t{font:800 22px/1.2 Montserrat,system-ui,sans-serif;margin-top:16px;outline:0}
+.lift{border:1.5px solid var(--line);border-radius:12px;margin-top:14px;padding:16px;scroll-margin-top:84px;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.lift.on{border-color:var(--red)}
+.lift>img{width:100%;height:190px;object-fit:contain;display:block;margin-bottom:12px}
+.lift h3{font:800 20px/1.2 Montserrat,system-ui,sans-serif}
+.lift>p{color:var(--mid);margin-top:6px}
+.lift dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:14px 0 0;padding:14px 0;border:solid var(--line);border-width:1px 0}
+.lift dt{color:var(--mid);font-size:14px}.lift dd{margin:1px 0 0;font-weight:700;font-size:16px;line-height:1.3}
+.lift ul{margin:12px 0 0;padding-left:20px;font-size:16px}
+.lift>button{width:100%;margin-top:16px}
+.fit{background:#F1F4F8;border-radius:10px;margin-top:16px;padding:16px 14px;scroll-margin-top:84px}
+.fit h4{margin:0;font:800 20px/1.2 Montserrat,system-ui,sans-serif;outline:0}
+.fit .sub{font-size:16px;margin-top:6px}
+.fit .q{margin-top:22px}.fit .q small{display:block;font:500 15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mid);margin-top:3px}
+.fit .chips button{background:#fff}.fit .chips button[aria-pressed=true]{background:var(--red)}
+.fit .chips .ns{border-style:dashed}
+.steps{display:flex;gap:6px;margin-top:14px}.steps i{height:5px;flex:1;border-radius:3px;background:#CBD2DB}.steps i.on{background:var(--red)}
+.nav{display:flex;gap:8px;margin-top:24px}.nav button{flex:1}.nav .dark{flex:2}
+.told{margin:10px 0 0!important;padding:0!important;border:0!important;gap:8px 14px!important}
+.link{min-height:44px;border:0;background:none;padding:8px 0;font-size:16px;text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
+.link.l2{color:var(--mid)}
+.links{display:flex;gap:22px;margin-top:8px}
+
 #shop{background:#F1F4F8}
 .cat{margin:10px 0 0;border:0;padding:0}
 .cat summary{list-style:none;display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:10px 16px 10px 10px;font-size:17px;line-height:1.25;min-height:72px;position:relative;overflow:hidden;transition:transform .18s var(--spring),background-color .25s,color .25s;font-weight:700;cursor:pointer}
@@ -121,7 +153,9 @@ form summary{font-weight:700;cursor:pointer;min-height:28px}
 .picked li{display:flex;align-items:center;gap:8px;padding:10px 14px;justify-content:space-between}
 .picked li+li{border-top:1px solid var(--line)}
 .picked div{display:flex;align-items:center;gap:4px}
-.picked button{min-height:44px;width:44px;padding:0;border-width:1.5px}
+.picked li>span small{display:block;color:var(--mid);font-size:15px}
+.picked li .link{width:auto;min-height:44px;padding:4px 0;border:0;justify-content:flex-start}
+.picked div button{min-height:44px;width:44px;padding:0;border-width:1.5px}
 .picked output{min-width:28px;text-align:center;font-weight:700}
 .err{color:var(--deep);font-weight:650;margin-top:14px;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -163,6 +197,12 @@ footer a{color:#fff;display:inline-block;padding:4px 0}
 <p class="q" id="q1">What do you run?</p><div class="chips" id="equip" role="group" aria-labelledby="q1"></div>
 <p class="q" id="q2">What do you need?</p><div class="chips" id="need" role="group" aria-labelledby="q2"></div>
 <div id="recs" aria-live="polite"></div>
+</section>
+<section id="lifts">
+<h2>Find your <em>forklift</em></h2>
+<p class="sub">Pick a type, then tell me what you need it to do. "Not sure" is always a fine answer. I'll help you sort it out.</p>
+<div id="types"></div>
+<div id="lineup" hidden></div>
 </section>
 <section id="shop">
 <h2>What we <em>do and sell</em></h2>
@@ -207,6 +247,7 @@ footer a{color:#fff;display:inline-block;padding:4px 0}
 <footer><img src="brand/madland.webp" width="623" height="170" alt="" loading="lazy">Madland Toyota-Lift, 4485 Buck Owens Blvd, Bakersfield, CA 93308<br>Office <a href="tel:+16613932491">661-393-2491</a><br>Open Monday to Friday, 7 AM to 4:30 PM</footer>
 <div id="bar"><div id="rig" data-n="0" aria-hidden="true" hidden></div><a class="btn dark" href="#request" id="barA">Request service</a></div>
 <script src="catalog.js"></script>
+<script src="forklifts.js"></script>
 <script>
 // Set to a form service address to have requests emailed automatically.
 // While empty, the customer's own email app sends the request.
@@ -220,21 +261,22 @@ const CATALOG = [
   {id:"repair",n:"Repairs",d:"All makes and models."},
   {id:"rent",n:"Rentals",d:"Forklifts by the day, week or month."}]},
  {c:"Forklifts and batteries", items:[
-  {id:"new",n:"New forklifts",d:"Tell me what you lift and where, and we'll find the fit."},
+  {id:"new",n:"New forklifts",d:"See the Toyota lineup and tell me what you need.",go:"lifts"},
   {id:"used",n:"Used forklifts",d:"Ask me what's available right now."},
   {id:"batt",n:"Forklift batteries",d:"Replacements for electric equipment."},
   {id:"mh",n:"Other material handling equipment",d:"If it moves product, ask me."}]},
  ...ACCESSORIES
 ];
 const EQUIP=["Electric","Propane or gas","Diesel","Pallet jack or reach truck","Nothing yet"];
-const $=s=>document.getElementById(s), all=Object.fromEntries(CATALOG.flatMap(c=>c.items).map(i=>[i.id,i]));
+const $=s=>document.getElementById(s), HELP={id:"help",n:"Help choosing a forklift",d:"Answer what you know and I'll match you with the right one.",set:"any",f:[]},
+ all=Object.fromEntries([...CATALOG.flatMap(c=>c.items),...LIFTS,HELP].map(i=>[i.id,i]));
 const byName=(...n)=>n.map(x=>Object.values(all).find(i=>i.n===x)).filter(Boolean).map(i=>i.id);
 const LOG="Lift Truck Log Daily Operator Inspection System";
 const NEEDS={"Something's broken":["repair","rent","pm"],"Keep it running":["pm",...byName(LOG)],"Train my operators":["train",...byName("SAFE-Lift 2 Counterbalance Training Video Kit",LOG)],
  "Make it safer":byName("Red-Zone LED Pedestrian Warning Light","Eco Blue Light","Mega Mirror","Smart-Sound Back Up Alarms",LOG),"Buy or rent":["new","used","rent"],
  "Beat the heat":byName("Solar Cap Overhead Weather and Sun Guard","Forkshield Overhead Weather Guard","Forklift Operator Fan with Magnetic Mount","Cool Cushion \u2013 Memory Foam & Gel Operator Cushion")};
 const WHEN=["As soon as possible","This week","This month","Pick a date"];
-const cart={}, state={};
+const cart={}, state={}, fit={}; // fit: forklift id -> {question key: [answers]}
 const LIFT=`<svg class="truck" viewBox="0 0 210 122" fill="none" stroke="#0B1220" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 62 58 12h48l14 52M130 6v98M140 6v98" stroke="#0B1220" stroke-width="11"/><path d="M50 62 58 12h48l14 52M130 6v98M140 6v98" stroke="#CBD5E1"/><path d="M26 98V62h28l8-14h34l24 26v24z" fill="#F26722"/><path d="M62 48v-16" stroke-width="9"/><g class="forks"><path d="M143 40v30h58" stroke="#CBD5E1" stroke-width="6"/><g fill="#D9A25F"><path class="box b1" d="M150 45h26v21h-26z"/><path class="box b2" d="M177 45h22v21h-22z"/><path class="box b3" d="M160 22h26v21h-26z"/></g></g><g class="w"><circle cx="50" cy="102" r="15" fill="#0B1220"/><path d="M50 96v12M44 102h12" stroke="#CBD5E1" stroke-width="4"/></g><g class="w"><circle cx="108" cy="102" r="15" fill="#0B1220"/><path d="M108 96v12M102 102h12" stroke="#CBD5E1" stroke-width="4"/></g></svg>`;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // A crate hops from the button to the forklift in the bottom bar, which dips and lifts it.
@@ -249,8 +291,8 @@ function row(i){
  const info=el("div",{},el("h3",{textContent:i.n}),el("p",{textContent:i.d}));
  if(i.tag)info.append(el("span",{className:"tag",textContent:i.tag}));
  if(i.price!=null)info.append(el("p",{className:"price"},i.to?money(i.price)+" to "+money(i.to)+", depending on option":money(i.price),el("small",{textContent:"Contact Jesiah to verify price"})));
- const b=el("button",{type:"button",onclick(){cart[i.id]?delete cart[i.id]:cart[i.id]=1;sync();if(cart[i.id])fly(b)}});
- b.dataset.id=i.id;const e=el("div",{className:"item"+(i.img?" pic":"")});if(i.img)e.append(el("img",{loading:"lazy",alt:"",width:76,height:76,src:i.img}));e.append(info,b);return e}
+ const see=i.go||i.set,b=see?el("button",{type:"button",textContent:"View",onclick(){i.set?openLift(i.id):$(i.go).scrollIntoView()}}):el("button",{type:"button",onclick(){cart[i.id]?delete cart[i.id]:cart[i.id]=1;sync();if(cart[i.id])fly(b)}});
+ if(see)b.setAttribute("aria-label","View "+i.n);else b.dataset.id=i.id;const e=el("div",{className:"item"+(i.img?" pic":"")});if(i.img)e.append(el("img",{loading:"lazy",alt:"",width:76,height:76,src:i.img}));e.append(info,b);return e}
 function chips(id,list,key,cb){list.forEach(v=>{const b=el("button",{type:"button",textContent:v,onclick(){state[key]=state[key]===v?"":v;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===state[key]));cb&&cb()}});b.setAttribute("aria-pressed","false");$(id).append(b)})}
 function recs(){
  $("recs").replaceChildren();if(!state.need)return;
@@ -261,20 +303,95 @@ function recs(){
 function sync(){
  $("copy").hidden=true;
  document.querySelectorAll("button[data-id]").forEach(b=>{const on=!!cart[b.dataset.id];b.textContent=on?"Added":"Add";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Added: ":"Add ")+all[b.dataset.id].n)});
+ for(const id in fit)if(!cart[id])delete fit[id];
+ document.querySelectorAll(".lift").forEach(c=>{if(c.classList.contains("on")!==!!cart[c.dataset.lift])drawLift(c)});
  const ids=Object.keys(cart);$("picked").hidden=!ids.length;if(ids.length&&$("f").hidden)reopen();
  $("picked").replaceChildren(...ids.map(id=>{const n=all[id].n,
   m=el("button",{type:"button",textContent:"\u2212",onclick(){--cart[id]||delete cart[id];sync()}}),p=el("button",{type:"button",textContent:"+",onclick(){cart[id]++;sync()}});
   m.setAttribute("aria-label","One less "+n);p.setAttribute("aria-label","One more "+n);
-  return el("li",{},el("span",{textContent:n}),el("div",{},m,el("output",{textContent:cart[id]}),p))}));
+  const name=el("span",{},n);if(all[id].set){const k=told(id).length;name.append(el("small",{textContent:k?k+(k>1?" details":" detail")+" added":"No details yet"}),el("button",{type:"button",className:"link",textContent:k?"Change details":"Add details",onclick(){openLift(id,0)}}))}
+  return el("li",{},name,el("div",{},m,el("output",{textContent:cart[id]}),p))}));
  $("rig").hidden=!ids.length;$("rig").dataset.n=Math.min(ids.length,3);
  $("barA").textContent=ids.length?`Finish my request (${ids.length} item${ids.length>1?"s":""})`:"Request service"}
+// ---- Forklift lineup ----
+const NS="Not sure", num=n=>n.toLocaleString("en-US");
+// The questions for one truck, with the choices its own specs allow. Returns [step title, [[key, question], ...]] per step.
+function steps(i){
+ const own={
+  cap:{q:i.id==="help"?"How heavy is your heaviest load?":i.set==="tow"?"How much weight will it pull?":"How much do you need to lift?",s:i.set==="tow"?"Pulling":"Capacity",
+   o:i.id==="help"?["Under 3,000 lb","3,000 to 5,000 lb","5,000 to 8,000 lb","8,000 to 15,000 lb","Over 15,000 lb"]:i.caps?[...i.caps.map(c=>num(c)+" lb"),"More than that"]:[i.cap.replace("Up to ","")+" lb is enough","More than that"]},
+  high:{q:"How high do you need to lift?",s:"Lift height",...high(i)},
+  fuel:i.fuel?Q["fuel"+i.fuel]:0, tire:/pneu/i.test(i.tire)?Q.tireP:Q.tireC,
+  forks:{...Q.forks,h:i.fork?`Usually comes with ${i.fork} in forks.`:"",o:[...(i.forks||(i.t==="hv"?["48","60","72","96"]:["re","pk","st"].includes(i.t)?["36","42","48"]:["36","42","48","60","72","96"])).map(x=>x+" in"),"Something else"]},
+  lbr:{...Q.lbr,h:Q.lbr.h+(i.lbr?` Usually comes with ${i.lbr} in.`:"")}};
+ const skip=k=>k==="deep"&&!i.deep||k==="fuel"&&!i.fuel||["batt","chg"].includes(k)&&(i.nob||i.run!=="battery"&&i.id!=="help");
+ return FIT[i.set].map(([t,ks])=>[t,ks.filter(k=>!skip(k)).map(k=>[k,own[k]||Q[k]])])}
+function high(i){
+ const c=["re","pk"].includes(i.set)?[15,20,25,30,35]:i.set==="st"?[6,10,14]:[10,15,20],top=i.lift?i.lift/12:99,b=c.filter(x=>x<top);
+ return {o:[`Up to ${b[0]} ft`,...b.slice(1).map((x,n)=>`${b[n]} to ${x} ft`),"Over "+b.at(-1)+" ft"],h:i.lift?`This one goes up to about ${Math.floor(top)} ft.`:""}}
+// What the customer has answered, in the order asked: [[label, answer], ...]
+const told=id=>!all[id].set?[]:steps(all[id]).flatMap(([,qs])=>qs.filter(([k])=>fit[id]?.[k]?.length).map(([k,q])=>[q.s,fit[id][k].join(", ")]));
+const pairs=(l,c)=>el("dl",{className:c||""},...l.map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b}))));
+function specs(i){
+ const inch=v=>v+" in";
+ return [[i.set==="tow"?"Pulls":"Lifts",i.cap.replace("Up to","up to")+" lb"],i.lift&&["Reaches up to",Math.floor(i.lift/12)+" ft ("+Math.floor(i.lift)+" in)"],i.w&&["Width",inch(i.w)],i.l&&["Length without forks",inch(i.l)],
+  i.lb&&[i.run==="battery"||i.nob?"Truck weight, no battery":"Truck weight",i.lb+" lb"],["Runs on",i.run==="battery"?"Battery":i.run],i.tire&&["Tires",i.tire],i.fork&&["Usual forks",inch(i.fork)]].filter(Boolean)}
+const cardOf=id=>document.querySelector(`.lift[data-lift="${id}"]`);
+function drawLift(c,step){
+ const i=all[c.dataset.lift],on=!!cart[i.id];c.classList.toggle("on",on);
+ c.replaceChildren(...(i.img?[el("img",{src:i.img,alt:"Toyota "+i.n,loading:"lazy",width:440,height:330})]:[]),el("h3",{textContent:i.n}),el("p",{textContent:i.d}));
+ if(i.cap)c.append(pairs(specs(i)),el("ul",{},...i.f.map(x=>el("li",{textContent:x}))));
+ const start=()=>{cart[i.id]||=1;fit[i.id]||={};sync();drawLift(c,0);show(c.querySelector(".fit"))};
+ if(!on)return c.append(el("button",{type:"button",className:"dark",textContent:i.id==="help"?"Start":"I'm interested",onclick(){start();fly(this.isConnected?this:c.querySelector(".fit h4"))}}));
+ step==null?c.append(doneBox(c,i)):c.append(askBox(c,i,step))}
+function show(box){box.scrollIntoView({behavior:calm?"auto":"smooth"});box.querySelector("h4").focus({preventScroll:true})}
+function doneBox(c,i){
+ const t=told(i.id),b=el("div",{className:"fit"},el("h4",{textContent:"It's on your request",tabIndex:-1}));
+ b.append(t.length?pairs(t,"told"):el("p",{className:"sub",textContent:"No details yet, and that's fine. I'll go over it with you."}));
+ b.append(el("div",{className:"links"},el("button",{type:"button",className:"link",textContent:t.length?"Change my answers":"Add details",onclick(){drawLift(c,0);show(c.querySelector(".fit"))}}),
+  el("button",{type:"button",className:"link l2",textContent:"Remove",onclick(){delete cart[i.id];sync()}})));
+ return b}
+function askBox(c,i,n){
+ const S=steps(i),[title,qs]=S[n],a=fit[i.id]||={},last=n===S.length-1,go=k=>{drawLift(c,k);sync();show(c.querySelector(".fit"))};
+ const b=el("div",{className:"fit"},el("h4",{textContent:n?title:i.id==="help"?"Tell me about the job":"Is this the right fit?",tabIndex:-1}),
+  el("p",{className:"sub",textContent:n?`Step ${n+1} of ${S.length}`:"It's on your request. Answer what you know, skip what you don't, and I'll go over the rest with you."}));
+ const bar=el("div",{className:"steps"},...S.map((_,k)=>el("i",{className:k<=n?"on":""})));bar.setAttribute("aria-hidden","true");b.append(bar);
+ qs.forEach(([k,q])=>{
+  const id=`q-${i.id}-${k}`,lab=el("p",{className:"q",id},q.q),box=el("div",{className:"chips"});
+  if(q.m)lab.append(el("small",{textContent:"Pick all that fit."}));if(q.h)lab.append(el("small",{textContent:q.h}));
+  box.setAttribute("role","group");box.setAttribute("aria-labelledby",id);
+  const paint=()=>[...box.children].forEach(x=>x.setAttribute("aria-pressed",!!a[k]?.includes(x.textContent)));
+  [...q.o,NS].forEach(v=>box.append(el("button",{type:"button",className:v===NS?"ns":"",textContent:v,onclick(){
+   const had=a[k]||[],solo=v===NS||v===NONE;
+   a[k]=had.includes(v)?had.filter(x=>x!==v):q.m&&!solo?q.o.filter(x=>x!==NONE&&(x===v||had.includes(x))):[v];
+   if(!a[k].length)delete a[k];paint();sync()}})));
+  paint();b.append(lab,box)});
+ const nav=el("div",{className:"nav"});
+ if(n)nav.append(el("button",{type:"button",textContent:"Back",onclick(){go(n-1)}}));
+ nav.append(el("button",{type:"button",className:"dark",textContent:last?"Done":"Next",onclick(){go(last?null:n+1)}}));b.append(nav);
+ if(!last)b.append(el("button",{type:"button",className:"link l2",textContent:"That's all I know",onclick(){go(null)}}));
+ return b}
+function openType(t){
+ const y=LIFT_TYPES.find(x=>x[0]===t),list=y?LIFTS.filter(l=>l.t===t):[HELP];
+ $("types").hidden=true;$("lineup").hidden=false;
+ const head=el("h3",{className:"t",textContent:y?y[1]:"Not sure which one you need?",tabIndex:-1});
+ $("lineup").replaceChildren(el("button",{type:"button",className:"back",textContent:"\u2039 All types",onclick(){$("lineup").hidden=true;$("lineup").replaceChildren();$("types").hidden=false;$("lifts").scrollIntoView()}}),head,
+  ...list.map(l=>{const c=el("div",{className:"lift"});c.dataset.lift=l.id;drawLift(c);return c}));
+ if(y)$("lineup").append(el("p",{className:"sub",textContent:"Specs come from Toyota and change with how the truck is set up. I'll confirm the exact numbers for yours."}));
+ return head}
+function openLift(id,step){
+ if(!cardOf(id))openType(all[id].t);
+ const c=cardOf(id);if(step!=null&&cart[id])drawLift(c,step);
+ const f=step!=null&&c.querySelector(".fit");f?show(f):c.scrollIntoView({behavior:calm?"auto":"smooth"})}
+LIFT_TYPES.forEach(([t,n,pic])=>$("types").append(el("button",{type:"button",onclick(){const h=openType(t);$("lifts").scrollIntoView();h.focus({preventScroll:true})}},el("img",{src:all[pic].img,alt:"",loading:"lazy",width:440,height:330}),el("span",{textContent:n}))));
+$("types").append(el("button",{type:"button",className:"wide",textContent:"Not sure? Help me choose",onclick(){const h=openType();$("lifts").scrollIntoView();h.focus({preventScroll:true})}}));
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const niceDate=v=>v?new Date(v+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"";
 function message(){
  const d=Object.fromEntries(new FormData($("f"))),L=["CUSTOMER REQUEST"],add=(k,v)=>v&&L.push(k+": "+v);
  add("Name",d.name);add("Company",d.company);add("Phone",d.phone);add("Email",d.email);
  add("When",state.when==="Pick a date"?niceDate(d.date):state.when);
- if(Object.keys(cart).length){L.push("Items:");for(const id in cart)L.push(`- ${cart[id]} x ${all[id].n}`)}
+ if(Object.keys(cart).length){L.push("Items:");for(const id in cart){L.push(`- ${cart[id]} x ${all[id].set&&id!=="help"?"Toyota ":""}${all[id].n}`);const t=told(id),no=t.filter(x=>x[1]===NS).map(x=>x[0].toLowerCase().replace("(lbr)","(LBR)"));t.forEach(x=>x[1]!==NS&&L.push(`    ${x[0]}: ${x[1]}`));if(no.length)L.push("    Not sure about: "+no.join(", "))}}
  add("Needs",d.notes);add("Runs",state.equip);add("Location",d.address);add("Make and model",d.model);add("Serial",d.serial);add("Payment",d.pay);if(d.pay==="Purchase order")add("PO",d.po);
  return L.join("\n")}
 // Card numbers must never travel by text or email, so stop them here.
@@ -316,7 +433,7 @@ CATALOG.forEach((c,n)=>{
 $("search").oninput=e=>{
  const w=e.target.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(x=>x.length>3?x.replace(/(ies|y|s)$/,""):x),on=e.target.value.trim()>"";$("cats").hidden=on;$("hits").hidden=!on;if(!on)return;
  const has=t=>{t=t.toLowerCase();t+=" "+t.replace(/[^a-z0-9]/g,"");return w.length>0&&w.every(x=>t.includes(x))};
- const every=CATALOG.flatMap(c=>c.items.map(i=>({i,c:c.c}))),top=every.filter(x=>has(x.i.n)),more=every.filter(x=>!has(x.i.n)&&has(x.i.n+" "+x.i.d+" "+x.c)),m=[...top,...more].map(x=>x.i);
+ const every=[...CATALOG,...LIFT_TYPES.map(t=>({c:t[1]+" forklift Toyota",items:LIFTS.filter(l=>l.t===t[0])}))].flatMap(c=>c.items.map(i=>({i,c:c.c}))),top=every.filter(x=>has(x.i.n)),more=every.filter(x=>!has(x.i.n)&&has(x.i.n+" "+x.i.d+" "+x.c)),m=[...top,...more].map(x=>x.i);
  $("hits").replaceChildren(el("p",{className:"q",textContent:m.length?m.length+" found"+(m.length>40?", showing 40. Add a word to narrow it down.":""):"Nothing by that name. Send me a request and I'll track it down."}),el("div",{className:"items"},...m.slice(0,40).map(row)));sync()};
 chips("equip",EQUIP,"equip",recs);chips("need",Object.keys(NEEDS),"need",recs);chips("when",WHEN,"when",()=>$("dateL").hidden=state.when!=="Pick a date");
 $("f").pay.onchange=e=>$("poL").hidden=e.target.value!=="Purchase order";
@@ -331,7 +448,7 @@ $("road").lastElementChild.innerHTML=$("rig").innerHTML=LIFT;$("sent").insertAdj
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,a.btn,.cat summary");if(!b||calm)return;const q=b.getBoundingClientRect(),d=el("span",{className:"rip"});d.style.left=e.clientX-q.left+"px";d.style.top=e.clientY-q.top+"px";d.onanimationend=()=>d.remove();b.append(d)});
 if(!calm){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
- document.querySelectorAll("section>h2,section>.sub,section>.note:not(#sent),section>.q,section>.chips,.cat,#f,.brandline>*").forEach(x=>{x.classList.add("rv");io.observe(x)});
+ document.querySelectorAll("section>h2,section>.sub,section>.note:not(#sent),section>.q,section>.chips,#types,.cat,#f,.brandline>*").forEach(x=>{x.classList.add("rv");io.observe(x)});
  let was=scrollY,tick=0;const drive=()=>{tick=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$("top").style.setProperty("--p",max>0?Math.min(1,Math.max(0,y/max)):0);
   if(Math.abs(y-was)>4){$("road").classList.toggle("back",y<was);was=y}
   if(y<500)document.querySelector(".shop img").style.setProperty("--drift",-Math.min(30,Math.max(0,y*.09))+"px")};
