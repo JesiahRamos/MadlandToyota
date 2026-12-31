@@ -5,96 +5,167 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jesiah Ramos | Forklift service and equipment</title>
 <meta name="description" content="Save my contact, request forklift service, or ask about equipment and accessories.">
-<meta name="theme-color" content="#FFC61A">
+<meta name="theme-color" content="#111827">
 <style>
-:root{--y:#FFC61A;--ink:#16181B;--mid:#565C64;--line:#D9DCE0;--bg:#F2F3F5;--card:#fff;--bad:#B3261E}
+@font-face{font-family:Montserrat;src:url(brand/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--red:#DC2626;--deep:#B91C1C;--navy:#111827;--slate:#334155;--ink:#111827;--mid:#4B5563;--line:#E2E5EA;--bg:#fff;--card:#fff;--lift:#F26722;--gut:max(18px,calc(50% - 322px));--spring:cubic-bezier(.2,1.5,.4,1);--p:0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
-main,header>div{max-width:680px;margin:auto;padding:0 18px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(38px,11vw,60px);line-height:.98;letter-spacing:-.035em;font-weight:850}
-h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h1,h2,button,a.btn,.cat summary,.q{font-family:Montserrat,system-ui,sans-serif}
+h1{font-size:clamp(38px,11.4vw,64px);line-height:.98;letter-spacing:-.035em;font-weight:850;color:#fff}
+h2{font-size:clamp(27px,7.6vw,36px);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+h2 em{font-style:normal;color:var(--red)}
 h3{font-size:18px;line-height:1.25}
-section{padding-top:44px;scroll-margin-top:8px}
-.sub{color:var(--mid);margin-top:8px}
-header{background:var(--y);padding:22px 0 24px;overflow:hidden}
-.role{font-weight:600;margin-top:10px}
-.truck{display:block;width:210px;height:auto;margin:0 0 10px -4px}
-.forks{animation:lift 1s .25s cubic-bezier(.3,.8,.3,1) both}
-@keyframes lift{from{transform:translateY(38px)}to{transform:none}}
-button,a.btn{font:inherit;font-weight:700;min-height:52px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;touch-action:manipulation}
-.dark{background:var(--ink)!important;color:#fff!important}
+section{padding:52px var(--gut)}
+.sub{color:var(--mid);margin-top:10px}
+.truck{display:block;overflow:visible}.truck .w{transform-box:fill-box;transform-origin:center}
+
+/* Top bar: the forklift drives along the red line as you scroll */
+#top{position:sticky;top:0;z-index:4;background:var(--navy);height:70px;padding:0 var(--gut) 20px;display:flex;align-items:center;justify-content:space-between}
+#top>img{height:38px;width:auto;display:block}
+#top a{font:700 15px Montserrat,system-ui,sans-serif;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:7px}
+#road{position:absolute;inset:auto 0 0;height:3px;background:var(--slate)}
+#road i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleX(var(--p))}
+#road div{position:absolute;bottom:2px;left:0;width:30px;transform:translateX(calc(var(--p)*(100vw - 30px)))}
+#road svg{width:30px;transition:transform .25s}#road.back svg{transform:scaleX(-1)}
+#road .w{transform:rotate(calc(var(--p)*4000deg))}
+
+/* Hero */
+header{color:#fff;position:relative;overflow:hidden}
+.shop{height:clamp(280px,76vw,400px);overflow:hidden;position:relative}
+.shop img{width:100%;height:112%;object-fit:cover;object-position:66% 30%;display:block;animation:push 1.6s cubic-bezier(.2,.7,.2,1) both;translate:0 var(--drift,0)}
+.shop:after{content:"";position:absolute;inset:0;background:linear-gradient(#11182700 45%,#111827A6 78%,var(--navy))}
+@keyframes push{from{transform:scale(1.16)}to{transform:none}}
+.who{padding:0 var(--gut) 34px;margin-top:-54px;position:relative}
+.who>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.who>:nth-child(2){animation-delay:.08s}.who>:nth-child(3){animation-delay:.16s}.who>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.role{font-weight:600;margin-top:12px;color:#E5E7EB}
+.brandline{background:#fff;padding:16px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.brandline img{height:42px;width:auto;flex:none}.brandline p{font:700 15px/1.3 Montserrat,system-ui,sans-serif;text-align:right}
+
+button,a.btn{font-weight:700;font-size:17px;min-height:52px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--ink);padding:10px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;touch-action:manipulation;position:relative;overflow:hidden;transition:transform .18s var(--spring),background-color .2s,color .2s,border-color .2s}
+button:active,a.btn:active,.cat summary:active{transform:scale(.95)}
+.dark{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.dark:active{background:var(--deep)!important}
+.dark:disabled{opacity:.75}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-header .dark{margin-top:20px}
-:focus-visible{outline:3px solid #0B63CE;outline-offset:2px}
+.three .btn{background:#1F2937;border-color:#4B5563;color:#fff;padding:10px 6px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#save{margin-top:22px}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:translate(-50%,-50%) scale(0);animation:rip .55s ease-out forwards;pointer-events:none;width:200%;aspect-ratio:1}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+header :focus-visible,#top :focus-visible,#bar :focus-visible{outline-color:#fff}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{min-height:46px;border:1.5px solid #9AA0A8;font-weight:600;padding:8px 14px}
-.chips button[aria-pressed=true]{background:var(--y);border-color:var(--ink)}
-.q{font-weight:700;margin-top:20px}
+.chips button{min-height:46px;border:1.5px solid #9CA3AF;font-weight:600;font-size:16px;padding:8px 14px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;animation:pop .35s var(--spring)}
+@keyframes pop{40%{transform:scale(1.09)}}
+.q{font-weight:700;margin-top:22px}
+
+#shop{background:#F1F4F8}
 .cat{margin:10px 0 0;border:0;padding:0}
-.cat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:16px;font-size:18px;min-height:56px}
+.cat summary{list-style:none;display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:10px 16px 10px 10px;font-size:17px;line-height:1.25;min-height:72px;position:relative;overflow:hidden;transition:transform .18s var(--spring),background-color .25s,color .25s;font-weight:700;cursor:pointer}
 .cat summary::-webkit-details-marker{display:none}
+.cat summary>span:not(.thumb):not(.rip){flex:1}
+.thumb{width:52px;height:52px;border-radius:7px;background:#fff;flex:none;display:grid;place-items:center;transition:transform .35s var(--spring)}
+.thumb img{width:48px;height:48px;object-fit:contain}
+.thumb.sym{background:var(--navy);color:#fff}.thumb.sym .truck{width:38px}.thumb.sym .ic{width:26px;height:26px}
 .cat summary small{color:var(--mid);font-weight:600;font-size:16px}
-.cat[open] summary{background:var(--ink);color:#fff}.cat[open] summary small{color:#D9DCE0}
+.cat summary:after{content:"";width:9px;height:9px;border:solid var(--red);border-width:0 3px 3px 0;rotate:45deg;margin:-5px 2px 0 0;transition:rotate .3s,margin .3s}
+.cat[open] summary{background:var(--navy);color:#fff}.cat[open] summary small{color:#D1D5DB}
+.cat[open] summary:after{rotate:225deg;margin-top:5px;border-color:#fff}
+.cat[open] .thumb{transform:rotate(-5deg) scale(1.04)}
+.cat[open] .thumb.sym{background:var(--red)}
 #cats{margin-top:18px}
-.items{background:var(--card);border-radius:12px;margin-top:10px;overflow:hidden}
+.items{background:var(--card);border-radius:10px;margin-top:8px;overflow:hidden}
+#recs .items{background:#F1F4F8}
 .item{padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
 .item.pic{grid-template-columns:76px 1fr auto}
-.item img{width:76px;height:76px;object-fit:contain;align-self:start}
+.item img{width:76px;height:76px;object-fit:contain;align-self:start;background:#fff;border-radius:6px}
 .item h3{overflow-wrap:anywhere}
+.cat .item,#recs .item{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.item:nth-child(2){animation-delay:.05s!important}.item:nth-child(3){animation-delay:.1s!important}.item:nth-child(4){animation-delay:.15s!important}.item:nth-child(n+5){animation-delay:.2s!important}
 @media(max-width:480px){.item.pic{grid-template-columns:76px 1fr}.item.pic button{grid-column:2;justify-self:start}}
 .item+.item{border-top:1px solid var(--line)}
 .item p{color:var(--mid);font-size:16px;margin-top:3px}
-.item button{min-height:46px;padding:8px 14px}
-.item button.on{background:var(--y)}
+.item button{min-height:46px;min-width:86px;padding:8px 14px;font-size:16px}
+.item button.on{background:var(--red);border-color:var(--red);color:#fff;animation:pop .35s var(--spring)}
 .price{font-weight:700;color:var(--ink)!important}
 .price small{display:block;font-weight:500;color:var(--mid);font-size:14px}
-.tag{display:inline-block;background:var(--y);font-size:14px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:6px}
-.note{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--card)}
-form{margin-top:8px}
+.tag{display:inline-block;background:#FEE2E2;color:#991B1B;font-size:14px;font-weight:700;padding:3px 9px;border-radius:5px;margin-top:6px}
+.note{border:2px solid var(--navy);border-radius:10px;padding:14px 16px;margin-top:16px;background:var(--card)}
+
+/* Request: white card on Madland navy */
+#request{background:var(--navy);color:#fff}
+#request h2 em{color:#F87171}
+#request>.sub{color:#D1D5DB}
+#f,#sent,.picked{color:var(--ink);background:#fff;border-radius:12px}
+#f{margin-top:20px;padding:4px 18px 20px}
+#sent{border:0;padding:20px 18px;margin-top:20px;overflow:hidden;outline:0}
+#sent strong{font:800 24px Montserrat,system-ui,sans-serif}
+#sent .truck{width:92px;animation:drive 1.5s cubic-bezier(.3,.1,.2,1) both}
+#sent .w{animation:spin 1.5s cubic-bezier(.3,.1,.2,1) both}
+@keyframes drive{from{transform:translateX(-140px)}}
+@keyframes spin{from{transform:rotate(-720deg)}}
 label{display:block;font-weight:700;margin-top:18px}
 label span{font-weight:500;color:var(--mid)}
-input,textarea,select{font:inherit;font-weight:400;width:100%;min-height:52px;border:1.5px solid #8A9099;border-radius:10px;padding:12px;background:#fff;color:var(--ink);margin-top:6px}
+input,textarea,select{font:inherit;font-weight:400;width:100%;min-height:52px;border:1.5px solid #8A9099;border-radius:8px;padding:12px;background:#fff;color:var(--ink);margin-top:6px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px #DC262640}
 textarea{min-height:92px}
 form details{margin-top:20px;border-top:1px solid #C4C8CE;border-bottom:1px solid #C4C8CE;padding:14px 0}
-summary{font-weight:700;cursor:pointer;min-height:28px}
-.picked{list-style:none;margin:14px 0 0;padding:0;background:#fff;border-radius:12px}
+form summary{font-weight:700;cursor:pointer;min-height:28px}
+.picked{list-style:none;margin:18px 0 0;padding:0}
 .picked li{display:flex;align-items:center;gap:8px;padding:10px 14px;justify-content:space-between}
 .picked li+li{border-top:1px solid var(--line)}
 .picked div{display:flex;align-items:center;gap:4px}
 .picked button{min-height:44px;width:44px;padding:0;border-width:1.5px}
 .picked output{min-width:28px;text-align:center;font-weight:700}
-.err{color:var(--bad);font-weight:650;margin-top:14px}
+.err{color:var(--deep);font-weight:650;margin-top:14px;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .send{display:grid;gap:8px;margin-top:20px}
-#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));z-index:3}
-#bar a{max-width:644px;margin:auto}
-footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-size:15px}
+
+/* Bottom bar: the forklift picks up a crate for every item added */
+#bar{position:fixed;inset:auto 0 0;background:var(--navy);border-top:1px solid var(--slate);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:12px;align-items:center}
+#bar a{flex:1;padding:10px 8px;font-size:clamp(15px,4.2vw,17px)}
+#rig{width:62px;flex:none;animation:drive .6s cubic-bezier(.2,.8,.2,1) both}
+#rig .forks{transition:transform .45s var(--spring)}#rig[data-n="0"] .forks{transform:translateY(26px)}
+#rig .box{opacity:0;transition:opacity .15s}#rig[data-n="1"] .b1,#rig[data-n="2"] :is(.b1,.b2),#rig[data-n="3"] .box{opacity:1}
+#rig.dip .forks{transform:translateY(16px)}
+.fly{position:fixed;z-index:5;width:26px;height:22px;background:#D9A25F;border:2px solid var(--navy);border-radius:3px;pointer-events:none;left:0;top:0}
+
+footer{padding:34px var(--gut) 40px;color:#D1D5DB;font-size:16px;border-top:1px solid var(--slate)}
+footer img{height:48px;width:auto;display:block;margin-bottom:14px}
+footer a{color:#fff;display:inline-block;padding:4px 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.forks{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.rip,.fly{display:none}.shop img{translate:none}}
 </style>
 </head>
 <body>
-<header><div>
-<svg class="truck" viewBox="0 0 210 122" aria-hidden="true" fill="none" stroke="#16181B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M28 98V62h26l8-14h34l22 26v24z" fill="#fff"/><path d="M50 60 58 10h48l12 62"/><path d="M130 6v98M140 6v98"/>
-<g class="forks"><path d="M142 40v28h56"/><rect x="152" y="36" width="38" height="29" fill="#fff"/><path d="M152 48h38"/></g>
-<circle cx="50" cy="102" r="14" fill="#16181B"/><circle cx="108" cy="102" r="14" fill="#16181B"/><circle cx="50" cy="102" r="3" stroke="#FFC61A"/><circle cx="108" cy="102" r="3" stroke="#FFC61A"/></svg>
+<div id="top"><img src="brand/madland.webp" width="623" height="170" alt="Madland Toyota-Lift"><a href="tel:+16618667198"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call me</a>
+<div id="road" aria-hidden="true"><i></i><div></div></div></div>
+<header>
+<div class="shop"><picture><source media="(min-width:700px)" srcset="brand/shop-wide.webp"><img src="brand/shop.webp" width="900" height="600" alt="The Madland Toyota-Lift shop in Bakersfield with Toyota forklifts parked out front"></picture></div>
+<div class="who">
 <h1>Jesiah Ramos</h1>
 <p class="role">Service Advisor, Madland Toyota-Lift<br>Bakersfield, CA</p>
-<a class="btn dark" id="save" href="jesiah-ramos.vcf">Save my contact</a>
-<div class="three"><a class="btn" href="tel:+16618667198">Call</a><a class="btn" href="sms:+16618667198">Text</a><a class="btn" href="mailto:JRamos@madlandtoyota.com">Email</a></div>
+<a class="btn dark" id="save" href="jesiah-ramos.vcf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.5 0 3 .3 4 1M18 14v6M15 17h6"/></svg>Save my contact</a>
+<div class="three"><a class="btn" href="tel:+16618667198"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a><a class="btn" href="sms:+16618667198"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Text</a><a class="btn" href="mailto:JRamos@madlandtoyota.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg>Email</a></div>
 </div></header>
+<div class="brandline"><img src="brand/toyota.svg" width="1307" height="507" alt="Toyota Material Handling"><p>Lift truck excellence<br>since 1981</p></div>
 <main>
-<section id="find">
-<h2>What's going on with your equipment?</h2>
+<section id="find" style="background:#fff">
+<h2>What's going on with <em>your equipment?</em></h2>
 <p class="sub">Two taps and I'll point you to the right place.</p>
 <p class="q" id="q1">What do you run?</p><div class="chips" id="equip" role="group" aria-labelledby="q1"></div>
 <p class="q" id="q2">What do you need?</p><div class="chips" id="need" role="group" aria-labelledby="q2"></div>
 <div id="recs" aria-live="polite"></div>
 </section>
 <section id="shop">
-<h2>What we do and sell</h2>
+<h2>What we <em>do and sell</em></h2>
 <p class="sub">Tap Add on anything you want. You're not buying yet, just letting me know.</p>
 <p class="note"><strong>Check with me on price first.</strong> Catalog prices go up every year, so any price here is only a starting point. I'll confirm the real number, plus shipping, before you order.</p>
 <label>Search<input id="search" type="search" placeholder="Blue light, mirror, seat belt" autocomplete="off"></label>
@@ -102,7 +173,7 @@ footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-s
 <div id="cats"></div>
 </section>
 <section id="request">
-<h2>Send me your request</h2>
+<h2>Send me <em>your request</em></h2>
 <p class="sub">Your name and number are all I have to have. The rest helps me move faster.</p>
 <ul class="picked" id="picked" hidden></ul>
 <div class="note" id="sent" role="status" tabindex="-1" hidden><strong>Got it, thank you!</strong>
@@ -133,8 +204,8 @@ footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-s
 </form>
 </section>
 </main>
-<footer>Madland Toyota-Lift, 4485 Buck Owens Blvd, Bakersfield, CA 93308<br>Office <a href="tel:+16613932491">661-393-2491</a></footer>
-<div id="bar"><a class="btn dark" href="#request" id="barA">Request service</a></div>
+<footer><img src="brand/madland.webp" width="623" height="170" alt="" loading="lazy">Madland Toyota-Lift, 4485 Buck Owens Blvd, Bakersfield, CA 93308<br>Office <a href="tel:+16613932491">661-393-2491</a><br>Open Monday to Friday, 7 AM to 4:30 PM</footer>
+<div id="bar"><div id="rig" data-n="0" aria-hidden="true" hidden></div><a class="btn dark" href="#request" id="barA">Request service</a></div>
 <script src="catalog.js"></script>
 <script>
 // Set to a form service address to have requests emailed automatically.
@@ -164,13 +235,21 @@ const NEEDS={"Something's broken":["repair","rent","pm"],"Keep it running":["pm"
  "Beat the heat":byName("Solar Cap Overhead Weather and Sun Guard","Forkshield Overhead Weather Guard","Forklift Operator Fan with Magnetic Mount","Cool Cushion \u2013 Memory Foam & Gel Operator Cushion")};
 const WHEN=["As soon as possible","This week","This month","Pick a date"];
 const cart={}, state={};
+const LIFT=`<svg class="truck" viewBox="0 0 210 122" fill="none" stroke="#0B1220" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 62 58 12h48l14 52M130 6v98M140 6v98" stroke="#0B1220" stroke-width="11"/><path d="M50 62 58 12h48l14 52M130 6v98M140 6v98" stroke="#CBD5E1"/><path d="M26 98V62h28l8-14h34l24 26v24z" fill="#F26722"/><path d="M62 48v-16" stroke-width="9"/><g class="forks"><path d="M143 40v30h58" stroke="#CBD5E1" stroke-width="6"/><g fill="#D9A25F"><path class="box b1" d="M150 45h26v21h-26z"/><path class="box b2" d="M177 45h22v21h-22z"/><path class="box b3" d="M160 22h26v21h-26z"/></g></g><g class="w"><circle cx="50" cy="102" r="15" fill="#0B1220"/><path d="M50 96v12M44 102h12" stroke="#CBD5E1" stroke-width="4"/></g><g class="w"><circle cx="108" cy="102" r="15" fill="#0B1220"/><path d="M108 96v12M102 102h12" stroke="#CBD5E1" stroke-width="4"/></g></svg>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// A crate hops from the button to the forklift in the bottom bar, which dips and lifts it.
+function fly(b){
+ if(calm||$("bar").hidden||!b.animate)return;
+ const a=b.getBoundingClientRect(),z=$("rig").getBoundingClientRect(),x=a.left+a.width/2-13,y=a.top,X=z.left+z.width*.78,Y=z.top+z.height*.3,c=el("div",{className:"fly"});
+ document.body.append(c);$("rig").classList.add("dip");
+ c.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${(x+X)/2}px,${Math.min(y,Y)-70}px) rotate(-160deg)`,offset:.45},{transform:`translate(${X}px,${Y}px) rotate(-360deg) scale(.7)`}],{duration:520,easing:"cubic-bezier(.4,0,.5,1)"}).finished.finally(()=>{c.remove();$("rig").classList.remove("dip")})}
 function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
 const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0});
 function row(i){
  const info=el("div",{},el("h3",{textContent:i.n}),el("p",{textContent:i.d}));
  if(i.tag)info.append(el("span",{className:"tag",textContent:i.tag}));
  if(i.price!=null)info.append(el("p",{className:"price"},i.to?money(i.price)+" to "+money(i.to)+", depending on option":money(i.price),el("small",{textContent:"Contact Jesiah to verify price"})));
- const b=el("button",{type:"button",onclick(){cart[i.id]?delete cart[i.id]:cart[i.id]=1;sync()}});
+ const b=el("button",{type:"button",onclick(){cart[i.id]?delete cart[i.id]:cart[i.id]=1;sync();if(cart[i.id])fly(b)}});
  b.dataset.id=i.id;const e=el("div",{className:"item"+(i.img?" pic":"")});if(i.img)e.append(el("img",{loading:"lazy",alt:"",width:76,height:76,src:i.img}));e.append(info,b);return e}
 function chips(id,list,key,cb){list.forEach(v=>{const b=el("button",{type:"button",textContent:v,onclick(){state[key]=state[key]===v?"":v;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===state[key]));cb&&cb()}});b.setAttribute("aria-pressed","false");$(id).append(b)})}
 function recs(){
@@ -187,6 +266,7 @@ function sync(){
   m=el("button",{type:"button",textContent:"\u2212",onclick(){--cart[id]||delete cart[id];sync()}}),p=el("button",{type:"button",textContent:"+",onclick(){cart[id]++;sync()}});
   m.setAttribute("aria-label","One less "+n);p.setAttribute("aria-label","One more "+n);
   return el("li",{},el("span",{textContent:n}),el("div",{},m,el("output",{textContent:cart[id]}),p))}));
+ $("rig").hidden=!ids.length;$("rig").dataset.n=Math.min(ids.length,3);
  $("barA").textContent=ids.length?`Finish my request (${ids.length} item${ids.length>1?"s":""})`:"Request service"}
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const niceDate=v=>v?new Date(v+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"";
@@ -226,8 +306,12 @@ if(FORM_ENDPOINT){const b=el("button",{type:"button",className:"dark",textConten
   b.disabled=false;b.textContent="Send my request";sent()}
  catch{b.disabled=false;b.textContent="Try again";$("err").textContent="That didn't go through. Try again, or email it instead.";$("err").hidden=false;if($("send").children.length<2)$("send").append(byMail())}}});$("send").append(b)}
 else $("send").append(byMail(),el("p",{className:"sub",textContent:"Your email opens with everything filled in. Just hit send."}));
+const thumb=c=>{const i=c.items.find(x=>x.img),t=el("span",{className:"thumb"+(i?"":" sym")});t.setAttribute("aria-hidden","true");
+ if(i)t.append(el("img",{src:i.img,alt:"",width:48,height:48,loading:"lazy"}));
+ else t.innerHTML=c.items[0].id==="pm"?'<svg class="ic" viewBox="0 0 24 24"><path d="M15 3a6 6 0 0 0-5.5 8.3L3 18l3 3 6.7-6.5A6 6 0 0 0 21 9l-4 2-3-3z"/></svg>':LIFT;
+ return t};
 CATALOG.forEach((c,n)=>{
- const list=el("div",{className:"items"}),d=el("details",{className:"cat",open:n<1},el("summary",{},el("span",{textContent:c.c}),el("small",{textContent:c.items.length})),list);
+ const list=el("div",{className:"items"}),d=el("details",{className:"cat",open:n<1},el("summary",{},thumb(c),el("span",{textContent:c.c}),el("small",{textContent:c.items.length})),list);
  const fill=()=>{if(d.open&&!list.children.length){list.append(...c.items.map(row));sync()}};d.ontoggle=fill;$("cats").append(d);fill()});
 $("search").oninput=e=>{
  const w=e.target.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(x=>x.length>3?x.replace(/(ies|y|s)$/,""):x),on=e.target.value.trim()>"";$("cats").hidden=on;$("hits").hidden=!on;if(!on)return;
@@ -242,6 +326,16 @@ new IntersectionObserver(([e])=>$("bar").hidden=e.isIntersecting,{rootMargin:"0p
 $("f").date.min=today();
 $("f").addEventListener("input",()=>$("copy").hidden=true);
 $("f").onsubmit=e=>e.preventDefault();sync();
+// Movement: ripples on tap, sections that rise in, and the forklift that drives along the top as you scroll.
+$("road").lastElementChild.innerHTML=$("rig").innerHTML=LIFT;$("sent").insertAdjacentHTML("afterbegin",LIFT);
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,a.btn,.cat summary");if(!b||calm)return;const q=b.getBoundingClientRect(),d=el("span",{className:"rip"});d.style.left=e.clientX-q.left+"px";d.style.top=e.clientY-q.top+"px";d.onanimationend=()=>d.remove();b.append(d)});
+if(!calm){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+ document.querySelectorAll("section>h2,section>.sub,section>.note:not(#sent),section>.q,section>.chips,.cat,#f,.brandline>*").forEach(x=>{x.classList.add("rv");io.observe(x)});
+ let was=scrollY,tick=0;const drive=()=>{tick=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$("top").style.setProperty("--p",max>0?Math.min(1,Math.max(0,y/max)):0);
+  if(Math.abs(y-was)>4){$("road").classList.toggle("back",y<was);was=y}
+  if(y<500)document.querySelector(".shop img").style.setProperty("--drift",-Math.min(30,Math.max(0,y*.09))+"px")};
+ addEventListener("scroll",()=>{tick||=requestAnimationFrame(drive)},{passive:true});drive()}
 // If the contact file isn't beside this page (a preview), build it here.
 const V="BEGIN:VCARD\r\nVERSION:3.0\r\nN:Ramos;Jesiah;;;\r\nFN:Jesiah Ramos\r\nORG:Madland Toyota-Lift\r\nTITLE:Service Advisor\r\nTEL;TYPE=CELL,VOICE:+16618667198\r\nTEL;TYPE=WORK,VOICE:+16613932491\r\nEMAIL;TYPE=WORK:JRamos@madlandtoyota.com\r\nADR;TYPE=WORK:;;4485 Buck Owens Blvd;Bakersfield;CA;93308;USA\r\nURL:https://www.madlandtoyota.com\r\nNOTE:Forklift service\\, training\\, equipment and accessories\r\nEND:VCARD\r\n";
 fetch("jesiah-ramos.vcf",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$("save").href=URL.createObjectURL(new Blob([V],{type:"text/vcard"}));$("save").download="jesiah-ramos.vcf"});
