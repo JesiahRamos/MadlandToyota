@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jesiah Ramos | Forklift service and equipment</title>
+<meta name="description" content="Save my contact, request forklift service, or ask about equipment and accessories.">
+<meta name="theme-color" content="#FFC61A">
+<style>
+:root{--y:#FFC61A;--ink:#16181B;--mid:#565C64;--line:#D9DCE0;--bg:#F2F3F5;--card:#fff;--bad:#B3261E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+main,header>div{max-width:680px;margin:auto;padding:0 18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,11vw,60px);line-height:.98;letter-spacing:-.035em;font-weight:850}
+h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h3{font-size:18px;line-height:1.25}
+section{padding-top:44px;scroll-margin-top:8px}
+.sub{color:var(--mid);margin-top:8px}
+header{background:var(--y);padding:22px 0 24px;overflow:hidden}
+.role{font-weight:600;margin-top:10px}
+.truck{display:block;width:210px;height:auto;margin:0 0 10px -4px}
+.forks{animation:lift 1s .25s cubic-bezier(.3,.8,.3,1) both}
+@keyframes lift{from{transform:translateY(38px)}to{transform:none}}
+button,a.btn{font:inherit;font-weight:700;min-height:52px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;touch-action:manipulation}
+.dark{background:var(--ink)!important;color:#fff!important}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+header .dark{margin-top:20px}
+:focus-visible{outline:3px solid #0B63CE;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:46px;border:1.5px solid #9AA0A8;font-weight:600;padding:8px 14px}
+.chips button[aria-pressed=true]{background:var(--y);border-color:var(--ink)}
+.q{font-weight:700;margin-top:20px}
+.cat{margin:10px 0 0;border:0;padding:0}
+.cat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:16px;font-size:18px;min-height:56px}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary small{color:var(--mid);font-weight:600;font-size:16px}
+.cat[open] summary{background:var(--ink);color:#fff}.cat[open] summary small{color:#D9DCE0}
+#cats{margin-top:18px}
+.items{background:var(--card);border-radius:12px;margin-top:10px;overflow:hidden}
+.item{padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.item.pic{grid-template-columns:76px 1fr auto}
+.item img{width:76px;height:76px;object-fit:contain;align-self:start}
+.item h3{overflow-wrap:anywhere}
+@media(max-width:480px){.item.pic{grid-template-columns:76px 1fr}.item.pic button{grid-column:2;justify-self:start}}
+.item+.item{border-top:1px solid var(--line)}
+.item p{color:var(--mid);font-size:16px;margin-top:3px}
+.item button{min-height:46px;padding:8px 14px}
+.item button.on{background:var(--y)}
+.price{font-weight:700;color:var(--ink)!important}
+.price small{display:block;font-weight:500;color:var(--mid);font-size:14px}
+.tag{display:inline-block;background:var(--y);font-size:14px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:6px}
+.note{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--card)}
+form{margin-top:8px}
+label{display:block;font-weight:700;margin-top:18px}
+label span{font-weight:500;color:var(--mid)}
+input,textarea,select{font:inherit;font-weight:400;width:100%;min-height:52px;border:1.5px solid #8A9099;border-radius:10px;padding:12px;background:#fff;color:var(--ink);margin-top:6px}
+textarea{min-height:92px}
+form details{margin-top:20px;border-top:1px solid #C4C8CE;border-bottom:1px solid #C4C8CE;padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+.picked{list-style:none;margin:14px 0 0;padding:0;background:#fff;border-radius:12px}
+.picked li{display:flex;align-items:center;gap:8px;padding:10px 14px;justify-content:space-between}
+.picked li+li{border-top:1px solid var(--line)}
+.picked div{display:flex;align-items:center;gap:4px}
+.picked button{min-height:44px;width:44px;padding:0;border-width:1.5px}
+.picked output{min-width:28px;text-align:center;font-weight:700}
+.err{color:var(--bad);font-weight:650;margin-top:14px}
+.send{display:grid;gap:8px;margin-top:20px}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));z-index:3}
+#bar a{max-width:644px;margin:auto}
+footer{max-width:680px;margin:44px auto 0;padding:0 18px;color:var(--mid);font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.forks{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div>
+<svg class="truck" viewBox="0 0 210 122" aria-hidden="true" fill="none" stroke="#16181B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 98V62h26l8-14h34l22 26v24z" fill="#fff"/><path d="M50 60 58 10h48l12 62"/><path d="M130 6v98M140 6v98"/>
+<g class="forks"><path d="M142 40v28h56"/><rect x="152" y="36" width="38" height="29" fill="#fff"/><path d="M152 48h38"/></g>
+<circle cx="50" cy="102" r="14" fill="#16181B"/><circle cx="108" cy="102" r="14" fill="#16181B"/><circle cx="50" cy="102" r="3" stroke="#FFC61A"/><circle cx="108" cy="102" r="3" stroke="#FFC61A"/></svg>
+<h1>Jesiah Ramos</h1>
+<p class="role">Service Advisor, Madland Toyota-Lift<br>Bakersfield, CA</p>
+<a class="btn dark" id="save" href="jesiah-ramos.vcf">Save my contact</a>
+<div class="three"><a class="btn" href="tel:+16618667198">Call</a><a class="btn" href="sms:+16618667198">Text</a><a class="btn" href="mailto:JRamos@madlandtoyota.com">Email</a></div>
+</div></header>
+<main>
+<section id="find">
+<h2>What's going on with your equipment?</h2>
+<p class="sub">Two taps and I'll point you to the right place.</p>
+<p class="q" id="q1">What do you run?</p><div class="chips" id="equip" role="group" aria-labelledby="q1"></div>
+<p class="q" id="q2">What do you need?</p><div class="chips" id="need" role="group" aria-labelledby="q2"></div>
+<div id="recs" aria-live="polite"></div>
+</section>
+<section id="shop">
+<h2>What we do and sell</h2>
+<p class="sub">Tap Add on anything you want. You're not buying yet, just letting me know.</p>
+<p class="note"><strong>Check with me on price first.</strong> Catalog prices go up every year, so any price here is only a starting point. I'll confirm the real number, plus shipping, before you order.</p>
+<label>Search<input id="search" type="search" placeholder="Blue light, mirror, seat belt" autocomplete="off"></label>
+<div id="hits" aria-live="polite" hidden></div>
+<div id="cats"></div>
+</section>
+<section id="request">
+<h2>Send me your request</h2>
+<p class="sub">Your name and number are all I have to have. The rest helps me move faster.</p>
+<ul class="picked" id="picked" hidden></ul>
+<form id="f" novalidate>
+<label>What do you need?<textarea name="notes" placeholder="Leaking by the mast, need it looked at"></textarea></label>
+<p class="q" id="q3">When do you want it?</p><div class="chips" id="when" role="group" aria-labelledby="q3"></div>
+<label id="dateL" hidden>Pick a date<input type="date" name="date"></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Company <span>(optional)</span><input name="company" autocomplete="organization"></label>
+<label>Email <span>(optional)</span><input name="email" type="email" autocomplete="email"></label>
+<details><summary>Speed it up with a few more details</summary>
+<label>Where is the equipment?<input name="address" autocomplete="street-address"></label>
+<label>Make and model<input name="model"></label>
+<label>Serial number<input name="serial" autocapitalize="characters"></label>
+<label>How would you like to pay?<select name="pay"><option value="">Decide later</option><option>Card (Jesiah calls me to set it up)</option><option>Purchase order</option><option>Our Madland account</option></select></label>
+<label id="poL" hidden>PO number<input name="po"></label>
+<p class="sub">Please don't type a card number on this page. I'll call you and we'll handle it safely.</p>
+</details>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="send" id="send"></div>
+<div class="note" id="copy" role="status" hidden><strong>One more step: hit send in your email.</strong>
+<p class="sub">If it didn't open, copy your request and email it to <a href="mailto:JRamos@madlandtoyota.com">JRamos@madlandtoyota.com</a>.</p>
+<label>Your request<textarea id="copyT" readonly rows="7"></textarea></label>
+<button type="button" id="copyB" style="margin-top:10px;width:100%">Copy my request</button></div>
+</form>
+</section>
+</main>
+<footer>Madland Toyota-Lift, 4485 Buck Owens Blvd, Bakersfield, CA 93308<br>Office <a href="tel:+16613932491">661-393-2491</a></footer>
+<div id="bar"><a class="btn dark" href="#request" id="barA">Request service</a></div>
+<script src="catalog.js"></script>
+<script>
+// Set to a form service address to have requests emailed automatically.
+// While empty, the customer's own email app sends the request.
+const FORM_ENDPOINT = "";
+const MAIL = "JRamos@madlandtoyota.com";
+// To add an item: {id, n: name, d: description, price: 49.99 (optional), tag (optional)}
+const CATALOG = [
+ {c:"Service and training", items:[
+  {id:"pm",n:"Scheduled maintenance",d:"Regular service so small problems get caught early.",tag:"Eligible for discounts"},
+  {id:"train",n:"OSHA forklift operator training",d:"Get your operators trained."},
+  {id:"repair",n:"Repairs",d:"All makes and models."},
+  {id:"rent",n:"Rentals",d:"Forklifts by the day, week or month."}]},
+ {c:"Forklifts and batteries", items:[
+  {id:"new",n:"New forklifts",d:"Tell me what you lift and where, and we'll find the fit."},
+  {id:"used",n:"Used forklifts",d:"Ask me what's available right now."},
+  {id:"batt",n:"Forklift batteries",d:"Replacements for electric equipment."},
+  {id:"mh",n:"Other material handling equipment",d:"If it moves product, ask me."}]},
+ ...ACCESSORIES
+];
+const EQUIP=["Electric","Propane or gas","Diesel","Pallet jack or reach truck","Nothing yet"];
+const $=s=>document.getElementById(s), all=Object.fromEntries(CATALOG.flatMap(c=>c.items).map(i=>[i.id,i]));
+const byName=(...n)=>n.map(x=>Object.values(all).find(i=>i.n===x)).filter(Boolean).map(i=>i.id);
+const LOG="Lift Truck Log Daily Operator Inspection System";
+const NEEDS={"Something's broken":["repair","rent","pm"],"Keep it running":["pm",...byName(LOG)],"Train my operators":["train",...byName("SAFE-Lift 2 Counterbalance Training Video Kit",LOG)],
+ "Make it safer":byName("Red-Zone LED Pedestrian Warning Light","Eco Blue Light","Mega Mirror","Smart-Sound Back Up Alarms",LOG),"Buy or rent":["new","used","rent"],
+ "Beat the heat":byName("Solar Cap Overhead Weather and Sun Guard","Forkshield Overhead Weather Guard","Forklift Operator Fan with Magnetic Mount","Cool Cushion \u2013 Memory Foam & Gel Operator Cushion")};
+const WHEN=["As soon as possible","This week","This month","Pick a date"];
+const cart={}, state={};
+function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
+const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0});
+function row(i){
+ const info=el("div",{},el("h3",{textContent:i.n}),el("p",{textContent:i.d}));
+ if(i.tag)info.append(el("span",{className:"tag",textContent:i.tag}));
+ if(i.price!=null)info.append(el("p",{className:"price"},i.to?money(i.price)+" to "+money(i.to)+", depending on option":money(i.price),el("small",{textContent:"Contact Jesiah to verify price"})));
+ const b=el("button",{type:"button",onclick(){cart[i.id]?delete cart[i.id]:cart[i.id]=1;sync()}});
+ b.dataset.id=i.id;const e=el("div",{className:"item"+(i.img?" pic":"")});if(i.img)e.append(el("img",{loading:"lazy",alt:"",width:76,height:76,src:i.img}));e.append(info,b);return e}
+function chips(id,list,key,cb){list.forEach(v=>{const b=el("button",{type:"button",textContent:v,onclick(){state[key]=state[key]===v?"":v;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===state[key]));cb&&cb()}});b.setAttribute("aria-pressed","false");$(id).append(b)})}
+function recs(){
+ $("recs").replaceChildren();if(!state.need)return;
+ let ids=[...NEEDS[state.need]];
+ if(state.equip==="Electric"&&state.need==="Keep it running")ids.push(...byName("Flow-Rite Millennium EVO Battery Watering System","Deionizer Water Filtration System"),"batt");
+ if(state.equip==="Nothing yet"&&state.need==="Buy or rent")ids.push("train");
+ $("recs").append(el("p",{className:"q",textContent:"Here's where I'd start"}),el("div",{className:"items"},...ids.map(i=>row(all[i]))));sync()}
+function sync(){
+ $("copy").hidden=true;
+ document.querySelectorAll("button[data-id]").forEach(b=>{const on=!!cart[b.dataset.id];b.textContent=on?"Added":"Add";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Added: ":"Add ")+all[b.dataset.id].n)});
+ const ids=Object.keys(cart);$("picked").hidden=!ids.length;
+ $("picked").replaceChildren(...ids.map(id=>{const n=all[id].n,
+  m=el("button",{type:"button",textContent:"\u2212",onclick(){--cart[id]||delete cart[id];sync()}}),p=el("button",{type:"button",textContent:"+",onclick(){cart[id]++;sync()}});
+  m.setAttribute("aria-label","One less "+n);p.setAttribute("aria-label","One more "+n);
+  return el("li",{},el("span",{textContent:n}),el("div",{},m,el("output",{textContent:cart[id]}),p))}));
+ $("barA").textContent=ids.length?`Finish my request (${ids.length} item${ids.length>1?"s":""})`:"Request service"}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const niceDate=v=>v?new Date(v+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"";
+function message(){
+ const d=Object.fromEntries(new FormData($("f"))),L=["CUSTOMER REQUEST"],add=(k,v)=>v&&L.push(k+": "+v);
+ add("Name",d.name);add("Company",d.company);add("Phone",d.phone);add("Email",d.email);
+ add("When",state.when==="Pick a date"?niceDate(d.date):state.when);
+ if(Object.keys(cart).length){L.push("Items:");for(const id in cart)L.push(`- ${cart[id]} x ${all[id].n}`)}
+ add("Needs",d.notes);add("Runs",state.equip);add("Location",d.address);add("Make and model",d.model);add("Serial",d.serial);add("Payment",d.pay);if(d.pay==="Purchase order")add("PO",d.po);
+ return L.join("\n")}
+// Card numbers must never travel by text or email, so stop them here.
+function hasCard(t){return (t.match(/\d(?:[ -]?\d){12,18}/g)||[]).some(m=>{const n=m.replace(/\D/g,"");let s=0;[...n].reverse().forEach((c,i)=>{let x=+c;if(i%2){x*=2;if(x>9)x-=9}s+=x});return s%10===0})}
+function check(){
+ const f=$("f"),fail=(m,e)=>{$("err").textContent=m;$("err").hidden=false;e&&e.focus();return false};$("err").hidden=true;
+ if(!f.name.value.trim())return fail("Add your name so I know who to call.",f.elements.name);
+ if(f.phone.value.replace(/\D/g,"").length<10)return fail("Add a phone number with area code.",f.phone);
+ if(!f.email.checkValidity())return fail("That email doesn't look right. Fix it or leave it blank.",f.email);
+ if(!f.notes.value.trim()&&!Object.keys(cart).length)return fail("Tell me what you need, or add an item above.",f.notes);
+ if(state.when==="Pick a date"&&!f.date.value)return fail("Pick the date you want, or choose another time.",f.date);
+ if(state.when==="Pick a date"&&f.date.value<today())return fail("That date has passed. Pick today or later.",f.date);
+ if([...new FormData(f).values()].some(v=>hasCard(v)))return fail("That looks like a card number. Please take it out and I'll call you for it.");
+ return true}
+function sendEmail(){if(!check())return;
+ const url=`mailto:${MAIL}?subject=${encodeURIComponent("Customer request: "+($("f").company.value||$("f").elements.name.value))}&body=${encodeURIComponent(message())}`;
+ $("copyT").value=message();$("copy").hidden=false;$("copyB").textContent="Copy my request";
+ el("a",{href:url}).click()}
+const byMail=()=>el("button",{type:"button",className:"dark",textContent:"Email my request",onclick:sendEmail});
+if(FORM_ENDPOINT){const b=el("button",{type:"button",className:"dark",textContent:"Send my request",async onclick(){
+ if(!check())return;b.disabled=true;b.textContent="Sending";
+ try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({subject:"Customer request",email:$("f").email.value,message:message()})});if(!r.ok)throw 0;
+  $("f").replaceChildren(el("p",{className:"note",textContent:"Got it, thank you! Your request is on its way to me and I'll reach out to you."}))}
+ catch{b.disabled=false;b.textContent="Try again";$("err").textContent="That didn't go through. Try again, or email it instead.";$("err").hidden=false;if($("send").children.length<2)$("send").append(byMail())}}});$("send").append(b)}
+else $("send").append(byMail(),el("p",{className:"sub",textContent:"Your email opens with everything filled in. Just hit send."}));
+CATALOG.forEach((c,n)=>{
+ const list=el("div",{className:"items"}),d=el("details",{className:"cat",open:n<1},el("summary",{},el("span",{textContent:c.c}),el("small",{textContent:c.items.length})),list);
+ const fill=()=>{if(d.open&&!list.children.length){list.append(...c.items.map(row));sync()}};d.ontoggle=fill;$("cats").append(d);fill()});
+$("search").oninput=e=>{
+ const w=e.target.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(x=>x.length>3?x.replace(/(ies|y|s)$/,""):x),on=e.target.value.trim()>"";$("cats").hidden=on;$("hits").hidden=!on;if(!on)return;
+ const has=t=>{t=t.toLowerCase();t+=" "+t.replace(/[^a-z0-9]/g,"");return w.length>0&&w.every(x=>t.includes(x))};
+ const every=CATALOG.flatMap(c=>c.items.map(i=>({i,c:c.c}))),top=every.filter(x=>has(x.i.n)),more=every.filter(x=>!has(x.i.n)&&has(x.i.n+" "+x.i.d+" "+x.c)),m=[...top,...more].map(x=>x.i);
+ $("hits").replaceChildren(el("p",{className:"q",textContent:m.length?m.length+" found"+(m.length>40?", showing 40. Add a word to narrow it down.":""):"Nothing by that name. Send me a request and I'll track it down."}),el("div",{className:"items"},...m.slice(0,40).map(row)));sync()};
+chips("equip",EQUIP,"equip",recs);chips("need",Object.keys(NEEDS),"need",recs);chips("when",WHEN,"when",()=>$("dateL").hidden=state.when!=="Pick a date");
+$("f").pay.onchange=e=>$("poL").hidden=e.target.value!=="Purchase order";
+$("copyB").onclick=async()=>{const t=$("copyT");t.focus();t.setSelectionRange(0,t.value.length);let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{ok=document.execCommand("copy")}$("copyB").textContent=ok?"Copied":"Press and hold the text above to copy"};
+// The bar only leads to the form, so it steps aside once the form is on screen.
+new IntersectionObserver(([e])=>$("bar").hidden=e.isIntersecting,{rootMargin:"0px 0px -35% 0px"}).observe($("request"));
+$("f").date.min=today();
+$("f").addEventListener("input",()=>$("copy").hidden=true);
+$("f").onsubmit=e=>e.preventDefault();sync();
+// If the contact file isn't beside this page (a preview), build it here.
+const V="BEGIN:VCARD\r\nVERSION:3.0\r\nN:Ramos;Jesiah;;;\r\nFN:Jesiah Ramos\r\nORG:Madland Toyota-Lift\r\nTITLE:Service Advisor\r\nTEL;TYPE=CELL,VOICE:+16618667198\r\nTEL;TYPE=WORK,VOICE:+16613932491\r\nEMAIL;TYPE=WORK:JRamos@madlandtoyota.com\r\nADR;TYPE=WORK:;;4485 Buck Owens Blvd;Bakersfield;CA;93308;USA\r\nURL:https://www.madlandtoyota.com\r\nNOTE:Forklift service\\, training\\, equipment and accessories\r\nEND:VCARD\r\n";
+fetch("jesiah-ramos.vcf",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$("save").href=URL.createObjectURL(new Blob([V],{type:"text/vcard"}));$("save").download="jesiah-ramos.vcf"});
+</script>
+</body>
+</html>
