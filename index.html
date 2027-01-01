@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jesiah Ramos | Forklift service and equipment</title>
 <meta name="description" content="Save my contact, request forklift service, or ask about equipment and accessories.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jesiah Ramos | Madland Toyota-Lift">
+<meta property="og:description" content="Forklift service, safety gear and accessories in Bakersfield. Tell me what you need.">
+<meta property="og:url" content="https://jesiahramos.github.io/MadlandToyota/">
+<meta property="og:image" content="https://jesiahramos.github.io/MadlandToyota/brand/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111827">
 <style>
 @font-face{font-family:Montserrat;src:url(brand/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -208,6 +216,7 @@ footer a{color:#fff;display:inline-block;padding:4px 0}
 <h2>What we <em>do and sell</em></h2>
 <p class="sub">Tap Add on anything you want. You're not buying yet, just letting me know.</p>
 <p class="note"><strong>Check with me on price first.</strong> Catalog prices go up every year, so any price here is only a starting point. I'll confirm the real number, plus shipping, before you order.</p>
+<div id="from" hidden></div>
 <label>Search<input id="search" type="search" placeholder="Blue light, mirror, seat belt" autocomplete="off"></label>
 <div id="hits" aria-live="polite" hidden></div>
 <div id="cats"></div>
@@ -443,6 +452,11 @@ new IntersectionObserver(([e])=>$("bar").hidden=e.isIntersecting,{rootMargin:"0p
 $("f").date.min=today();
 $("f").addEventListener("input",()=>$("copy").hidden=true);
 $("f").onsubmit=e=>e.preventDefault();sync();
+// A post can link straight to one product: ?item=p6217 puts it at the top of the shop.
+{const id=new URLSearchParams(location.search).get("item");
+ if(id&&Object.hasOwn(all,id)){const i=all[id],go=()=>i.set?openLift(id):$("shop").scrollIntoView({behavior:"instant"});
+  if(!i.set){$("from").append(el("p",{className:"q",textContent:"Here's the one you came for"}),el("div",{className:"items"},row(i)));$("from").hidden=false;sync()}
+  document.readyState==="complete"?go():addEventListener("load",go,{once:true})}}
 // Movement: ripples on tap, sections that rise in, and the forklift that drives along the top as you scroll.
 $("road").lastElementChild.innerHTML=$("rig").innerHTML=LIFT;$("sent").insertAdjacentHTML("afterbegin",LIFT);
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,a.btn,.cat summary");if(!b||calm)return;const q=b.getBoundingClientRect(),d=el("span",{className:"rip"});d.style.left=e.clientX-q.left+"px";d.style.top=e.clientY-q.top+"px";d.onanimationend=()=>d.remove();b.append(d)});
